@@ -110,6 +110,11 @@
   },
   "description": "Configuration schema for the OpenCode application",
   "properties": {
+    "autoApprove": {
+      "default": false,
+      "description": "Auto-approve all permission requests without prompting (useful for non-interactive/Docker environments). Equivalent to --yolo CLI flag.",
+      "type": "boolean"
+    },
     "agents": {
       "additionalProperties": {
         "description": "Agent configuration",

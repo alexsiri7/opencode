@@ -94,6 +94,7 @@ type Config struct {
 	TUI          TUIConfig                         `json:"tui"`
 	Shell        ShellConfig                       `json:"shell,omitempty"`
 	AutoCompact  bool                              `json:"autoCompact,omitempty"`
+	AutoApprove  bool                              `json:"autoApprove,omitempty"`
 }
 
 // Application constants

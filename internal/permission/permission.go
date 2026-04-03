@@ -47,6 +47,7 @@ type permissionService struct {
 	sessionPermissions  []PermissionRequest
 	pendingRequests     sync.Map
 	autoApproveSessions []string
+	yolo                bool
 }
 
 func (s *permissionService) GrantPersistant(permission PermissionRequest) {
@@ -72,7 +73,7 @@ func (s *permissionService) Deny(permission PermissionRequest) {
 }
 
 func (s *permissionService) Request(opts CreatePermissionRequest) bool {
-	if slices.Contains(s.autoApproveSessions, opts.SessionID) {
+	if s.yolo || slices.Contains(s.autoApproveSessions, opts.SessionID) {
 		return true
 	}
 	dir := filepath.Dir(opts.Path)
@@ -111,9 +112,10 @@ func (s *permissionService) AutoApproveSession(sessionID string) {
 	s.autoApproveSessions = append(s.autoApproveSessions, sessionID)
 }
 
-func NewPermissionService() Service {
+func NewPermissionService(yolo bool) Service {
 	return &permissionService{
 		Broker:             pubsub.NewBroker[PermissionRequest](),
 		sessionPermissions: make([]PermissionRequest, 0),
+		yolo:               yolo,
 	}
 }
